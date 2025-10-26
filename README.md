@@ -27,3 +27,12 @@
 I don’t use Angular with Express frequently at work, and I hadn’t worked with the full MEAN stack before. This project strengthened my understanding of Angular’s component model, routing, forms, dependency injection, and HTTP interceptors, alongside Express routing, Mongoose schemas, and Passport/JWT authentication. I also practiced cross-origin concerns, environment configuration, and protecting API endpoints.
 
 This course broadened my full stack skill set and confidence building a working SPA on top of a REST API. I’m more marketable for roles that expect end-to-end delivery: designing API contracts, integrating NoSQL data models, implementing secure auth flows, and crafting maintainable frontends with reusable components and services.
+
+## Enhanced Search Toolkit (Milestone Three)
+- **Run stack:** `npm install && npm start` (API on `:3000`), `npm install && npm start` inside `app_admin` (Angular on `:4200`). Seed demo data with `node app_api/models/seed.js` or bulk-generate via `node scripts/seedTrips.js --count=5000 --force`.
+- **Search endpoints:**
+  - Suggestions: `curl "http://localhost:3000/api/trips/suggest?q=gal&limit=5"`
+  - Filtered search: `curl "http://localhost:3000/api/trips/search?q=reef&minPrice=500&maxPrice=1500&pageSize=10"`
+- **Algorithms:** LRU cache (O(1) get/set), prefix trie (O(k + r) suggestions), Mongo queries paginated with stable sort `{ field: ±1, name: 1 }`. Defaults: `SEARCH_CACHE_CAPACITY=200`, `SEARCH_CACHE_TTL_MS=60000`, `TRIE_REFRESH_MS=60000` (override via `.env`).
+- **Quality gates:** `npm test` runs Node’s test runner for the LRU/trie suites. Benchmarks: `node app_api/src/benchmarks/search_bench.js` → JSON lines summarising trie build (~172 ms / 100k names) and LRU throughput (>50k ops in ~6 ms).
+- **Documentation:** `docs/openapi.yaml` captures `/api/trips/search` + `/api/trips/suggest`. See `docs/algos/audit.md` for index/caching inventory and `docs/MilestoneThree_Narrative.md` for the course reflection.

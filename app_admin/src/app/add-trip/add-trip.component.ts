@@ -15,13 +15,35 @@ export class AddTripComponent {
   constructor(private trips: TripDataService, private router: Router) {}
 
   onSubmit(f: NgForm): void {
+    const parseNumber = (value: any, fallback = 0) => {
+      if (value === undefined || value === null || value === '') {
+        return fallback;
+      }
+      const numeric = Number(value);
+      return Number.isFinite(numeric) ? numeric : fallback;
+    };
+    const parseTags = (value: any): string[] => {
+      if (!value) return [];
+      return String(value)
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter((tag) => tag.length);
+    };
+
+    const startDate = f.value.startDate ? new Date(f.value.startDate) : null;
+    const startIso = startDate && Number.isFinite(startDate.getTime()) ? startDate.toISOString() : undefined;
+
     const body: Partial<Trip> = {
       code: f.value.code,
       name: f.value.name,
       length: f.value.length,
-      start: f.value.start,
+      startDate: startIso,
+      start: startIso,
       resort: f.value.resort,
-      perPerson: f.value.perPerson,
+      price: parseNumber(f.value.price),
+      capacity: parseNumber(f.value.capacity),
+      booked: parseNumber(f.value.booked),
+      tags: parseTags(f.value.tags),
       image: f.value.image,
       description: f.value.description
     };

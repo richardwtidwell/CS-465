@@ -3,6 +3,10 @@ const router = express.Router();
 
 const tripsController = require("../controllers/trips");
 const authController = require("../controllers/authentication");
+const { handleSuggest, handleSearch } = require("../src/controllers/tripController");
+const { createRateLimiter } = require("../src/middleware/rateLimit");
+
+const suggestLimiter = createRateLimiter({ limit: 45, windowMs: 60000 });
 const jwt = require('jsonwebtoken'); // Enable JSON Web Tokens
 
 // Middleware to authenticate bearer JWTs
@@ -26,6 +30,12 @@ function authenticateJWT(req, res, next) {
 router.route("/trips")
   .get(tripsController.tripsList)
   .post(authenticateJWT, tripsController.tripsAddTrip);
+
+router.route('/trips/suggest')
+  .get(suggestLimiter, handleSuggest);
+
+router.route('/trips/search')
+  .get(handleSearch);
 
 router.route("/trips/:tripCode")
   .get(tripsController.tripsFindByCode);

@@ -8,14 +8,23 @@
   <label>Length</label>
   <input name="length" [(ngModel)]="model.length" required />
 
-  <label>Start</label>
-  <input name="start" [(ngModel)]="model.start" required type="date" />
+  <label>Start Date</label>
+  <input name="startDate" [(ngModel)]="model.startDate" required type="date" />
 
   <label>Resort</label>
   <input name="resort" [(ngModel)]="model.resort" required />
 
-  <label>Per Person</label>
-  <input name="perPerson" [(ngModel)]="model.perPerson" required />
+  <label>Price (USD)</label>
+  <input name="price" [(ngModel)]="model.price" required type="number" step="0.01" min="0" />
+
+  <label>Capacity</label>
+  <input name="capacity" [(ngModel)]="model.capacity" required type="number" min="0" />
+
+  <label>Booked</label>
+  <input name="booked" [(ngModel)]="model.booked" type="number" min="0" />
+
+  <label>Tags (comma separated)</label>
+  <input name="tags" [(ngModel)]="tagList" />
 
   <label>Image</label>
   <input name="image" [(ngModel)]="model.image" required />
@@ -27,4 +36,3 @@
     <button type="submit">Update Trip</button>
   </div>
 </form>
-

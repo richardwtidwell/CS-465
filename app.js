@@ -10,6 +10,7 @@ const logger = require('morgan');
 const hbs = require('hbs');
 var passport = require('passport');
 require('./app_api/config/passport');
+const { ApiError } = require('./app_api/src/utils/errors');
 
 const indexRouter = require('./app_server/routes/index');   
 const travelRouter = require('./app_server/routes/travel');      
@@ -68,6 +69,16 @@ app.use((req, res, next) => next(createError(404)));
 app.use((err, req, res, next) => {
   if (err.name === 'UnauthorizedError') {
     return res.status(401).json({ message: `${err.name}: ${err.message}` });
+  }
+  if (err instanceof ApiError) {
+    return res.status(err.status).json(err.toJSON());
+  }
+  if (req.path && req.path.startsWith('/api')) {
+    const status = err.status && Number.isInteger(err.status) ? err.status : 500;
+    return res.status(status).json({
+      message: err.message || 'Internal Server Error',
+      code: 'API_ERROR'
+    });
   }
   next(err);
 });

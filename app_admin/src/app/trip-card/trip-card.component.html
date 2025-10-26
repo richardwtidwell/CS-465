@@ -6,7 +6,7 @@
 			{{ trip.resort }}
 		</h6>
 		<p class="card-subtitle mt-3 mb-3 text-muted">
-			{{ trip.length }} only {{ trip.perPerson | currency:'USD':'symbol' }} per person
+			{{ trip.length }} · {{ trip.price | currency:'USD':'symbol' }} per traveler · {{ trip.seatsRemaining || (trip.capacity - trip.booked) }} seats left
 		</p>
 		<p class="card-text" [innerHTML]="trip.description"></p>
 		<a *ngIf="auth.isLoggedIn()" [routerLink]="['/edit-trip', trip._id]" class="btn btn-sm btn-primary">Edit</a>
